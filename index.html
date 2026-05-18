@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GimStudios — Разработка и Дизайн</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #0f172a;
+            color: #0f172a;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-outline:hover {
+            background: #0f172a;
+            color: white;
+        }
+        .hero {
+            text-align: center;
+            padding: 50px 0 20px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #475569;
+        }
+        .nick {
+            font-size: 1.1rem;
+            color: #3b82f6;
+            margin-top: 8px;
+            font-family: monospace;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 50px 0 30px;
+            border-left: 5px solid #3b82f6;
+            padding-left: 20px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin: 30px 0;
+        }
+        .service-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 24px;
+            transition: 0.2s;
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+        }
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            border-radius: 32px;
+            overflow: hidden;
+        }
+        .service-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #3b82f6;
+            margin: 12px 0;
+        }
+        .service-desc {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .btn-pulse {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 #3b82f680; }
+            70% { box-shadow: 0 0 0 12px #3b82f600; }
+            100% { box-shadow: 0 0 0 0 #3b82f600; }
+        }
+        .btn-pulse:hover {
+            background: #2563eb;
+            transform: scale(1.01);
+        }
+        .contact-links {
+            text-align: center;
+            margin: 30px 0 20px;
+            font-size: 0.9rem;
+        }
+        .contact-links a {
+            color: #3b82f6;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+        .contact-links a:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        @media (max-width: 780px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-flex">
+            <div class="logo">✦ GimStudios ✦</div>
+            <div class="nav-buttons">
+                <button class="btn-outline" id="scrollBtn">💰 Услуги</button>
+                <button class="btn-outline" id="supportBtn">🆘 Поддержка</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>GimStudios — Мечты в коде✨</h1>
+        <p>Разработка сайтов, ботов, дизайн. Честно, быстро, с душой.</p>
+        <div class="nick"> разработчик:  𝑲𝒊𝒕𝒕𝒚_𝑲𝒊𝒕𝒕𝒚𝒔 </div>
+    </div>
+
+    <div class="section-title" id="pricesSection">💰 Наши услуги</div>
+    <div class="services-grid" id="servicesGrid"></div>
+
+    <div class="contact-links">
+        🔗 MAX: <a href="https://max.ru/u/f9LHodD0cOID8P_oOasWcgW1kYOJYcx7aP8QxYNkKPEqPl_JcbKsbKRmfDc" target="_blank">https://max.ru/.../заказ</a><br>
+Telegram: <a href="https://t.me/Kitty_Kittys" target="_blank">@Kitty_Kittys</a> | <a href="https://t.me/GimPrograms" target="_blank">GimPrograms</a>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 GimStudios — разработка и поддержка</p>
+        <p> GimPrograms — разработчики</p>
+    </div>
+</div>
+
+<script>
+    const services = [
+        {
+            title: "Сайт под ключ",
+            price: "200 ₽",
+            icon: "https://i.supaimg.com/55255bac-d108-423d-b5a6-46a44479ce71/039c8a80-a891-4396-988f-59ed53ae11de.jpg",
+            desc: "Создание и настройка сайта навсегда, без скрытых платежей. GitHub хостинг, 100% безопасность. Не подходит для скрытых API токенов.",
+            promo: "По промокодам — дешевле."
+        },
+        {
+            title: "Обновление сайта",
+            price: "20 ₽",
+            icon: "https://i.supaimg.com/55255bac-d108-423d-b5a6-46a44479ce71/a2114184-af44-4315-b298-10159047a8b9.jpg",
+            desc: "Добавление услуг, контента, правки. Быстро, качественно, со скидкой по промокоду.",
+            promo: ""
+        },
+        {
+            title: "Telegram-бот",
+            price: "50 ₽",
+            icon: "https://i.supaimg.com/55255bac-d108-423d-b5a6-46a44479ce71/bba11f54-3da4-47c0-b18f-3cd7281a5182.jpg",
+            desc: "Боты на Google Colab, работа 24/7, язык Photon. Для продаж, знакомств, автоматизации.",
+            promo: "Скидка по промокоду."
+        },
+        {
+            title: "Дизайн",
+            price: "100 ₽",
+            icon: "https://i.supaimg.com/55255bac-d108-423d-b5a6-46a44479ce71/0411294d-605e-482e-aaad-cad0b2e36d77.jpg",
+            desc: "Помощь с дизайном сайта: стандартный, геймерский, уникальный — под ваш вкус.",
+            promo: "По промокоду скидка."
+        }
+    ];
+
+    function renderServices() {
+        const grid = document.getElementById('servicesGrid');
+        grid.innerHTML = services.map(service => `
+            <div class="service-card">
+                <div class="service-icon"><img src="${service.icon}" alt="иконка"></div>
+                <div class="service-title">${service.title}</div>
+                <div class="service-price">${service.price}</div>
+                <div class="service-desc">${service.desc}</div>
+                ${service.promo ? `<div class="service-desc" style="color:#2563eb;">${service.promo}</div>` : ''}
+                <button class="btn-pulse buy-now" data-price="${service.price}"> Купить</button>
+            </div>
+        `).join('');
+        document.querySelectorAll('.buy-now').forEach(btn => {
+            btn.addEventListener('click', () => {
+                window.open('https://max.ru/u/f9LHodD0cOID8P_oOasWcgW1kYOJYcx7aP8QxYNkKPEqPl_JcbKsbKRmfDc', '_blank');
+            });
+        });
+    }
+
+    document.getElementById('scrollBtn').addEventListener('click', () => {
+        document.getElementById('pricesSection').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('supportBtn').addEventListener('click', () => {
+        window.open('http://t.me/HelpGim_Bot', '_blank');
+    });
+
+    renderServices();
+</script>
+</body>
+</html>
